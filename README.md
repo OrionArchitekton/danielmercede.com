@@ -76,7 +76,7 @@ There are no required environment variables to run the site.
 
 ## Deploy
 
-The site is a static Vite build: `npm run build` emits `dist/`, which can be served by any static host. `vercel.json` sets cache headers for Vercel hosting. `.github/workflows/ci.yml` runs tests and the build on pull requests and pushes to `main`, and `.github/workflows/prod-smoke.yml` runs a daily smoke check against the live site.
+The site is a static Vite build: `npm run build` emits `dist/`, which can be served by any static host. `vercel.json` sets cache headers for Vercel hosting. `.github/workflows/ci.yml` runs tests and the build on pull requests and pushes to `main`, and `.github/workflows/prod-smoke.yml` runs a daily smoke check against the live site. Neither workflow deploys anything; the production deployment to www.danielmercede.com is managed outside the repo.
 
 ---
 
