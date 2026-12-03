@@ -36,11 +36,11 @@ The site is heavily SEO-scaffolded: canonical link, Open Graph and Twitter meta,
 - **React 19** (`react` / `react-dom` `^19.2.3`)
 - **Vite 6** (`^6.2.0`) — dev server and build
 - **TypeScript** `~5.8.2`
-- **Tailwind CSS** — loaded from the CDN (`cdn.tailwindcss.com`), not an npm dependency
+- **Tailwind CSS** `^3.4.19` - npm devDependency bundled at build time via PostCSS (`tailwind.config.js`, `postcss.config.js`, `index.css`)
 - **Google Fonts** — Inter (sans) and Lora (serif)
 - React is bundled by Vite (the prior esm.sh importmap was inert — Vite already bundled React — and has been removed)
 
-No backend, no API, no router, no test suite. The build output is plain static files.
+No backend, no API, no router. Tests live in `tests/*.test.mjs` and run with Node's built-in runner (`npm test`). The build output is plain static files.
 
 A postbuild **body-bake** step (`scripts/bakeBody.mjs`, run by `npm run build` after `vite build`) injects the real biography `<body>` markup into `dist/index.html` so non-Google answer engines (which fetch raw HTML without executing JS) can read the page. The copy lives once in `bioContent.mjs`, shared by the React render and the baked HTML.
 
@@ -76,7 +76,7 @@ There are no required environment variables to run the site.
 
 ## Deploy
 
-The site is a static Vite build: `npm run build` emits `dist/`, which can be served by any static host. No deploy provider, CI workflow, or build hook is configured in this repository; the live deployment to www.danielmercede.com is managed outside the repo.
+The site is a static Vite build: `npm run build` emits `dist/`, which can be served by any static host. `vercel.json` sets cache headers for Vercel hosting. `.github/workflows/ci.yml` runs tests and the build on pull requests and pushes to `main`, and `.github/workflows/prod-smoke.yml` runs a daily smoke check against the live site. Neither workflow deploys anything; the production deployment to www.danielmercede.com is managed outside the repo.
 
 ---
 
@@ -84,7 +84,7 @@ The site is a static Vite build: `npm run build` emits `dist/`, which can be ser
 
 | Path | Purpose |
 |------|---------|
-| `index.html` | HTML shell: SEO meta, JSON-LD (ProfilePage), Tailwind CDN, fonts |
+| `index.html` | HTML shell: SEO meta, JSON-LD (ProfilePage), fonts |
 | `index.tsx` | React mount point |
 | `App.tsx` | Root layout wrapper (skip-to-content link, `#main-content`) |
 | `components/Biography.tsx` | The entire page content (renders `bioContent.mjs`) |
